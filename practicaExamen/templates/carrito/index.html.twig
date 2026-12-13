@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Carrito{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper {
+        margin: 1em auto;
+        max-width: 800px;
+        width: 95%;
+        font: 18px/1.5 sans-serif;
+    }
+
+    .example-wrapper code {
+        background: #F5F5F5;
+        padding: 2px 6px;
+    }
+</style>
+
+<div class="example-wrapper">
+    <h1>Carrito</h1>
+    <table class="table table-striped rounded-3 overflow-hidden border">
+        <thead>
+            <tr>
+                <th>Articulo</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for linea in lineas %}
+            <tr>
+                <td>{{ linea.articulo.nombre}}</td>
+                <td>{{ linea.articulo.precio|number_format(2, ',','.') }} €</td>
+                <td>{{ linea.cantidad}}</td>
+                <td>{{ linea.subtotal|number_format(2, ',','.') }} €</td>
+                <td><a class="btn btn-primary btn-sm" href="{{ path('app_carrito_eliminar', {'id': linea.articulo.id}) }}">Eliminar</a></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No hay artículos.</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="3"></td>
+                <td>Total {{total}} €</td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+    <a class="btn btn-success" href="{{ path('app_carrito_confirmar') }}">Confirmar pedido</a>
+</div>
+{% endblock %}

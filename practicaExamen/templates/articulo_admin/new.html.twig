@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Articulo{% endblock %}
+
+{% block body %}
+    <h1>Crear un nuevo artículo</h1>
+
+    {{ include('articulo_admin/_form.html.twig') }}
+
+    <a class="btn btn-primary btn-sm" href="{{ path('app_articulo_admin_index') }}">Volver a atrás</a>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Artículos{% endblock %}
+
+{% block body %}
+<h1>Artículos</h1>
+<table class="table table-striped rounded-3 overflow-hidden border">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for articulo in articulos %}
+    <tr>
+        <td>{{ articulo.nombre}}</td>
+        <td>{{ articulo.precio }} €</td>
+        <td><a class="btn btn-primary btn-sm" href="{{path('app_carrito_add', {'id': articulo.id})}}">Añadir</a></td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="3">No hay artículos.</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Artículos Admin{% endblock %}
+
+{% block body %}
+    <h1>Administrar Artículos</h1>
+
+    <table class="table table-striped mb-0">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for articulo in articulos %}
+            <tr>
+                <td>{{ articulo.id }}</td>
+                <td>{{ articulo.nombre }}</td>
+                <td>{{ articulo.precio }}</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" href="{{ path('app_articulo_admin_show', {'id': articulo.id}) }}">Mostrar</a>
+                    <a class="btn btn-primary btn-sm" href="{{ path('app_articulo_admin_edit', {'id': articulo.id}) }}">Editar</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">Artículos no encontrados</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <a class="btn btn-primary btn-sm" href="{{ path('app_articulo_admin_new') }}">Añadir un artículo</a>
+{% endblock %}
