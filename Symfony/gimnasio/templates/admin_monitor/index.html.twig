@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Monitores Administrador{% endblock %}
+
+{% block body %}
+    <h1>Monitores</h1>
+
+    <table class="table table-striped rounded-3 overflow-hidden border">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Especialidad</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for monitor in monitors %}
+            <tr>
+                <td>{{ monitor.id }}</td>
+                <td>{{ monitor.nombre }}</td>
+                <td>{{ monitor.especialidad }}</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" href="{{ path('app_admin_monitor_show', {'id': monitor.id}) }}">Detalles</a>
+                    <a class="btn btn-primary btn-sm" href="{{ path('app_admin_monitor_edit', {'id': monitor.id}) }}">Editar</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="btn btn-primary btn-sm" href="{{ path('app_admin_monitor_new') }}">Añadir monitor</a>
+{% endblock %}

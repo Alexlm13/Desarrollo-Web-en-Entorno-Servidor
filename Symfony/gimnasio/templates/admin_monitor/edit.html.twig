@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Editar Monitor{% endblock %}
+
+{% block body %}
+    <h1>Editar Monitor</h1>
+
+    {{ include('admin_monitor/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a class="btn btn-primary btn-sm" href="{{ path('app_admin_monitor_index') }}">Volver</a>
+
+    {{ include('admin_monitor/_delete_form.html.twig') }}
+{% endblock %}

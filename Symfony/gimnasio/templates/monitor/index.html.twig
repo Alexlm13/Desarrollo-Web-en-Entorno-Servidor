@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello MonitorController!{% endblock %}
+
+{% block body %}
+<h1>Monitores</h1>
+<table class="table table-striped rounded-3 overflow-hidden border">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Especialidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for monitor in monitores %}
+        <tr>
+            <td>{{ monitor.nombre}}</td>
+            <td>{{ monitor.especialidad }} </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No hay monitores</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

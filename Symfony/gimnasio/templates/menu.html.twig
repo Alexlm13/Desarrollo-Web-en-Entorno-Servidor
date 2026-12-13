@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+    <ul class="nav">
+        {% if app.user %}
+            {% if is_granted('ROLE_ADMIN') %}
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('app_admin_monitor_index') }}">Gestionar Monitores</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ path('app_admin_monitor_index') }}">Gestionar Clases</a>
+            </li>
+            {% endif%}
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_clase_index') }}">Clases</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_monitor') }}">Monitores</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">Resumen</a>
+        </li>
+        <li class="nav-item">
+            {% if app.user %}
+            <p style="color: white;" class="nav-link">Bienvenido, {{ app.user.nombreApellidos }}</p>
+            {% endif %}
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ logout_path() }}">Cerrar sesión</a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_login') }}">Entrar</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_register') }}">Registrarse</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>

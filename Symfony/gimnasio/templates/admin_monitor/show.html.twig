@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Monitor{% endblock %}
+
+{% block body %}
+    <h1>Monitor</h1>
+
+    <table class="table table-striped rounded-3 overflow-hidden border">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ monitor.id }}</td>
+            </tr>
+            <tr>
+                <th>Nombre</th>
+                <td>{{ monitor.nombre }}</td>
+            </tr>
+            <tr>
+                <th>Especialidad</th>
+                <td>{{ monitor.especialidad }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn-primary btn-sm" href="{{ path('app_admin_monitor_index') }}">Volver a la lista</a>
+
+    <a class="btn btn-primary btn-sm" href="{{ path('app_admin_monitor_edit', {'id': monitor.id}) }}">Editar</a>
+
+    {{ include('admin_monitor/_delete_form.html.twig') }}
+{% endblock %}
