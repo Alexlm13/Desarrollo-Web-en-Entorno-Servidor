@@ -2,7 +2,7 @@
 
 <form>
     <label for="archivo">Archivo</label>
-    <input type="text" id="archivo" name="archivo" value="<?php echo $_GET['fichero'] ?>"><br><br>
+    <input type="text" id="archivo" name="archivo" value="<?=  isset($_GET['fichero']) ? $_GET['fichero'] : null ?>"><br><br>
 
     <button type="submit" name="accion" value="abrirFicheros">Abrir fichero</button>
     <button type="submit" name="accion" value="guardarFichero">Guardar fichero</button><br><br>

@@ -4,6 +4,7 @@ session_start();
 require("./modelo/funciones.php");
 
 $vista="inicio.html";
+$contenido=null;
 
 if (isset($_GET['accion'])) {
     switch ($_GET['accion']) {
@@ -45,10 +46,11 @@ if (isset($_GET['accion'])) {
             
             if ($ok) {
                 $mensaje="Nota guardada correctamente.";
+                $contenido = null;
             }else{
                 $mensaje="No se ha podido guardar la nota.";
             }
-            
+           
             $vista="menu.php";
 
             break;
